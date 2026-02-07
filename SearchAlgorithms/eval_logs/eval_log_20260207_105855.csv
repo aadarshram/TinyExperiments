@@ -1,0 +1,9 @@
+seed,maze_type,maze_path,maze_dim,algorithm,variant,run_index,status,found,time_sec,path_cost,solution_len,peak_mem_bytes
+0,perfect,perfect_maze/maze528_dim85.txt,85,bfs_tree,tree,1,timeout,False,5.037400262997835,,,
+0,perfect,perfect_maze/maze528_dim85.txt,85,bfs_graph,graph,1,ok,True,0.2451906339993002,6498,6498,2563536
+0,perfect,perfect_maze/maze528_dim85.txt,85,dfs_tree,tree,1,timeout,False,5.052686294999148,,,
+0,perfect,perfect_maze/maze528_dim85.txt,85,dfs_graph,graph,1,ok,True,0.22903243899781955,6498,6498,2410088
+0,imperfect,imperfect_maze/maze110_dim91.txt,91,bfs_tree,tree,1,timeout,False,5.029565936005383,,,
+0,imperfect,imperfect_maze/maze110_dim91.txt,91,bfs_graph,graph,1,ok,True,0.36931651899794815,386,386,1777304
+0,imperfect,imperfect_maze/maze110_dim91.txt,91,dfs_tree,tree,1,timeout,False,5.040681397003937,,,
+0,imperfect,imperfect_maze/maze110_dim91.txt,91,dfs_graph,graph,1,ok,True,0.040747708997514565,1188,1188,497280
