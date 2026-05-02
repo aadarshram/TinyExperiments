@@ -1,0 +1,3 @@
+Self implementation work. From my learning from textbook and revision of sigsys and DSP.
+- discrete time implementation of continuous time convolution.
+- upsampling for digital modulation
