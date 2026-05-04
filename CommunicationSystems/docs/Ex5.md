@@ -1,8 +1,6 @@
 
 # Exercise 5
 
-# TO BE FINISHED 
-
 **Q.** Understanding Noise  
 
 A. Generate complex AWGN with zero mean and variance 1. Plot its histogram, autocorrelation and PSD.  

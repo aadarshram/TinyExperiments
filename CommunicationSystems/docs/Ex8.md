@@ -1,7 +1,7 @@
 # Exercise 8
 
 **Q**  
-1. Generate a random bit sequence {+-1}^N and the signal (T=1, N=8):
+1. Generate a random bit sequence {+-1}^N and the signal (T=1, N=10000):
 x(t) = sum_{i=1 to M} sum_{t=0 to NT/M} b_i[n] * psi_i(t - nT)  
 y(t) = x(t) + w(t) where w(t) ~ N(0, sigma^2) is AWGN noise.  
 psi_1 = a from 0 to T  
@@ -11,7 +11,7 @@ psi_4 = -a from 0 to T/4, a from T/4 to 3T/4 and -a from 3T/4 to T.
 
 2. Plot spectrum of x(t).
 3. Demodulate y(t) using matched filter followed by a maximum likelihood classifier.  
-4. Count the number of errors for different values of sigma^2.
+4. Plot BER vs 1/sigma^2 for different values of sigma^2.
 
 **A**  
 

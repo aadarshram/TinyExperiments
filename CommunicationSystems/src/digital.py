@@ -6,20 +6,21 @@ Code script for example digital modulation and demodulation
 import numpy as np
 import matplotlib.pyplot as plt
 
-from src.utils import fourier_transform, plot_signal, plot_spectrum
+from src.utils import fourier_transform, plot_spectrum
 
 if __name__ == "__main__":
     # Ex.7: Digital modulation and demodulation
 
     # Parameters
     T = 1
-    N = 8
+    N = int(1e3)
     M = 4
     L = N // M # Number of symbols
     a = 1 # arbitrary amplitude
     sigma2 = 1 # sample variance for first part
     T_tot = L * T # Total time duration of the signal
-    t = np.linspace(0, T_tot, 100, endpoint=False)
+    samples_per_symbol = 100
+    t = np.linspace(0, T_tot, L * samples_per_symbol, endpoint=False)
 
     # Basis functions
     psi_1 = lambda t: a * np.ones_like(t)
@@ -75,7 +76,7 @@ if __name__ == "__main__":
         # Compute matched filter outputs for each basis function
         matched_outputs = np.zeros(M)
         for j in range(M):
-            dt_seg = (t_segment[1] - t_segment[0]) if len(t_segment) > 1 else (T / 100)
+            dt_seg = (t_segment[1] - t_segment[0]) if len(t_segment) > 1 else (T / samples_per_symbol)
             # Use template aligned to the symbol interval: psi_j(t - t_start)
             template = psi[j](t_segment - t_start)
             matched_output = np.sum(y_segment * template) * dt_seg
@@ -97,7 +98,7 @@ if __name__ == "__main__":
     print(f"Number of bit errors: {num_errors} out of {N} bits")
 
     # 4. Count the number of errors for different values of sigma^2
-    sigma2_values = [0.1, 1, 10, 100, 1000, 10000]
+    sigma2_values = np.logspace(0, 5, 10)
     error_counts = []
     for sigma2 in sigma2_values:
         # Regenerate noise and received signal for each sigma2
@@ -112,7 +113,7 @@ if __name__ == "__main__":
             t_segment = t[mask]
             matched_outputs = np.zeros(M)
             for j in range(M):
-                dt_seg = (t_segment[1] - t_segment[0]) if len(t_segment) > 1 else (T / 100)
+                dt_seg = (t_segment[1] - t_segment[0]) if len(t_segment) > 1 else (T / samples_per_symbol)
                 template = psi[j](t_segment - t_start)
                 matched_output = np.sum(y_segment * template) * dt_seg
                 E_j = np.sum(template * template) * dt_seg
@@ -126,14 +127,21 @@ if __name__ == "__main__":
         num_errors = np.sum(b != detected_bits)
         error_counts.append(num_errors)
         print(f"sigma^2={sigma2}: Number of bit errors: {num_errors} out of {N} bits")
-    # Plot error counts vs sigma^2
+    # Plot error counts vs 1/sigma^2 in dB
+    SNR_factor = 1 / np.array(sigma2_values)
+    SNR_db = 10 * np.log10(SNR_factor)
+    # Reverse order for plotting (higher SNR on the right)
+    SNR_db = SNR_db[::-1]
+    error_counts = error_counts[::-1]
+    # BER 
+    ber = np.array(error_counts) / N
     plt.figure(figsize=(8,6))
-    plt.plot(sigma2_values, error_counts, marker='o')
-    plt.title("Number of Bit Errors vs Noise Variance")
-    plt.xlabel("Noise Variance (sigma^2)")
-    plt.ylabel("Number of Bit Errors")
+    plt.semilogy(SNR_db, ber)
+    plt.title("BER vs SNR")
+    plt.xlabel("SNR (dB)")
+    plt.ylabel("Bit Error Rate (BER) ")
     plt.grid()
     save_path = "results/Digital/error_counts.png"
     plt.savefig(save_path)
     plt.show()
-    print(f"Error counts vs sigma^2 plotted and saved at {save_path}")
+    print(f"BER vs SNR plotted and saved at {save_path}")
